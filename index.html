@@ -863,22 +863,18 @@ const NotificationsTab = ({ notifications, setNotifications, prices, portfolio }
       <div className="card" style={{padding:16,marginBottom:20}}>
         <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:10}}>
           <div>
-            <div style={{fontWeight:700,marginBottom:4}}>🛰️ Webhook Hub</div>
-            <div style={{fontSize:13,color:'#64748b'}}>Connect Slack, Discord, or any webhook URL for real-time alerts</div>
+            <div style={{fontWeight:700,marginBottom:4}}>🛰️ Webhook URL (saved only)</div>
+            <div style={{fontSize:13,color:'#64748b'}}>Saved in this browser only; webhook delivery is not implemented yet.</div>
           </div>
           <button className="btn-ghost" onClick={()=>setShowWebhookForm(f=>!f)}>{showWebhookForm?'✕ Close':'⚙️ Configure'}</button>
         </div>
         {showWebhookForm && (
           <div style={{marginTop:14,display:'flex',flexDirection:'column',gap:10}}>
             <div style={{display:'flex',gap:10,flexWrap:'wrap'}}>
-              <input className="input" style={{flex:'1 1 260px'}} placeholder="https://hooks.slack.com/… or Discord webhook" value={webhookUrl} onChange={e=>setWebhookUrl(e.target.value)} />
+              <input className="input" style={{flex:'1 1 260px'}} placeholder="Webhook URL (stored locally only)" value={webhookUrl} onChange={e=>setWebhookUrl(e.target.value)} />
               <button className="btn-primary" onClick={saveWebhook} style={{flex:'0 0 auto'}}>{webhookSaved?'✅ Saved!':'💾 Save'}</button>
             </div>
-            <div style={{display:'flex',flexWrap:'wrap',gap:8}}>
-              {['Slack','Discord','Jira','GitHub'].map(s=>(
-                <span key={s} className="badge badge-blue">{s === 'Slack'?'💬':s==='Discord'?'🟣':s==='Jira'?'📋':'🐙'} {s} Ready</span>
-              ))}
-            </div>
+            <div style={{fontSize:12,color:'#64748b'}}>Slack, Discord, Jira, and GitHub delivery are not connected.</div>
           </div>
         )}
       </div>
@@ -1241,6 +1237,9 @@ const App = () => {
 
       {/* Main content */}
       <div style={{maxWidth:1280,margin:'0 auto',padding:'20px 16px'}}>
+        <div className="card" role="note" style={{padding:'12px 16px',marginBottom:16,borderColor:'rgba(245,158,11,.4)',color:'#fbbf24',fontSize:13,lineHeight:1.5}}>
+          Read-only prototype: never enter a seed phrase or private key. Portfolio data and tracked addresses stay in this browser; TON lookups are sent to TON Center.
+        </div>
         {tab === 'portfolio' && <PortfolioTab portfolio={portfolio} setPortfolio={setPortfolio} prices={prices} setPrices={setPrices} loading={loading} setLoading={setLoading} />}
         {tab === 'ton'       && <TONHubTab wallets={wallets} setWallets={setWallets} prices={prices} portfolio={portfolio} splashlogs={splashlogs} setSplashlogs={setSplashlogs} addNotification={addNotification} addToast={addToast} />}
         {tab === 'notifs'    && <NotificationsTab notifications={notifications} setNotifications={setNotifications} prices={prices} portfolio={portfolio} />}
